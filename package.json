@@ -1,0 +1,19 @@
+{
+  "name": "fitness-hud-template",
+  "version": "2.0.0",
+  "private": true,
+  "description": "健身训练视频 HUD 动效管线：目录自动拼片 + MediaPipe 骨骼计数同步 + 16:9/9:16 逐帧渲染 + 固定风格封面与发布方案",
+  "scripts": {
+    "build": "python -X utf8 build.py --video chest_v --use-reps",
+    "render": "node render.mjs --all --out 成片_chest_v.mp4",
+    "seg": "node render.mjs --seg 1",
+    "still": "node render.mjs --still --seg 1 --at 2.8",
+    "audit": "node render.mjs --audit",
+    "effect-audit": "python -X utf8 tools/effect_audit.py",
+    "probe": "node tools/probe.mjs --what steps",
+    "publish": "node tools/publish.mjs --video chest_v --day 653"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 临时与调试产物
+tmp/
+tmp_new/
+tmp_fx/
+*.framemd5
+
+# 本地视频素材、渲染成片、样片与预览图（防止泄露个人出镜视频或超 100MB 推不上）
+*.mp4
+*.mov
+*.mkv
+*.avi
+封面_*.png
+预览_*.png
+样片_*
+
+# 仅保留 1 首示例 BGM 与内置微音效，其余大音频默认忽略
+*.wav
+*.mp3
+*.m4a
+!音乐_2min.wav
+!assets/sfx/*.wav
+
+# Claude 本地会话缓存
+.claude/

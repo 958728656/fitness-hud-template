@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>健身系列固定风格封面模板</title>
+<style>
+:root{
+  --accent:#ff5e00;
+  --accent-rgb:255,94,0;
+  --accent-light:#ffb07a;
+  --accent-dark:#b84200;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#05070a;
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#fff}
+
+.card{position:relative;width:100vw;height:100vh;overflow:hidden;background:#05070a}
+
+/* 底图：轻微提亮增对比，突出肌肉线条与人物主体 */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 24%;
+  filter:brightness(1.22) contrast(1.05) saturate(1.06)}
+
+/* 电影级光影遮罩：人物上半身/面部完全透亮，仅顶部极轻压暗、底部平滑加深托住巨字 */
+.scrim{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(0,0,0,.32) 0%,
+      rgba(0,0,0,.08) 10%,
+      rgba(0,0,0,0) 18%,
+      rgba(0,0,0,0) 48%,
+      rgba(4,6,10,.46) 64%,
+      rgba(4,6,10,.86) 80%,
+      rgba(4,6,10,.96) 100%),
+    radial-gradient(circle at 50% 34%, transparent 38%, rgba(0,0,0,.28) 100%)}
+
+/* HUD 四角准星线：固定系列视觉锚点，主页瀑布流极具辨识度 */
+.frame{position:absolute;inset:4.2% 5.2%;pointer-events:none}
+.corner{position:absolute;width:36px;height:36px;border-color:rgba(var(--accent-rgb),.78);border-style:solid}
+.c-tl{top:0;left:0;border-width:3px 0 0 3px}
+.c-tr{top:0;right:0;border-width:3px 3px 0 0}
+.c-bl{bottom:0;left:0;border-width:0 0 3px 3px}
+.c-br{bottom:0;right:0;border-width:0 3px 3px 0}
+
+/* 顶部信息带（3:4 裁切安全区内：top 5.8% 起） */
+.top-bar{position:absolute;top:6.2%;left:7.2%;right:7.2%;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+
+/* 系列打卡天标：固定视觉锤（第 XX 天） */
+.day-pill{display:inline-flex;align-items:baseline;gap:8px;
+  padding:10px 22px 12px;border-radius:6px;
+  background:rgba(6,8,12,.76);
+  border:2px solid rgba(var(--accent-rgb),.88);
+  box-shadow:0 8px 28px rgba(0,0,0,.65),0 0 24px rgba(var(--accent-rgb),.28);
+  backdrop-filter:blur(6px)}
+.day-pill .dp-pre{font-size:30px;font-weight:900;letter-spacing:.06em;color:#fff}
+.day-pill .dp-num{font-family:"Arial Black",ui-monospace,Menlo,sans-serif;
+  font-size:74px;font-weight:900;line-height:.95;color:var(--accent);
+  text-shadow:0 2px 0 var(--accent-dark),0 0 24px rgba(var(--accent-rgb),.55)}
+.day-pill .dp-unit{font-size:32px;font-weight:900;color:#fff}
+
+.brand-tag{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:4px}
+.brand-tag .bt-top{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:800;
+  letter-spacing:.2em;color:var(--accent);
+  padding:4px 12px;border-radius:4px;background:rgba(6,8,12,.76);
+  border:1px solid rgba(var(--accent-rgb),.38);
+  text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.brand-tag .bt-sub{font-size:20px;font-weight:800;letter-spacing:.1em;
+  color:rgba(255,255,255,.92);padding:4px 12px;border-radius:4px;
+  background:rgba(6,8,12,.72);border:1px solid rgba(255,255,255,.22)}
+
+/* 底部巨字标题区（位于下半身区域，绝不遮挡脸部与胸腹肌肉，且落在 3:4 安全区） */
+.hero-copy{position:absolute;left:7.2%;right:7.2%;bottom:7.4%;
+  display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+
+.kicker{display:inline-flex;align-items:center;gap:12px;
+  font-size:28px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.94);
+  text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.kicker::before{content:'';width:10px;height:30px;border-radius:2px;background:var(--accent);
+  box-shadow:0 0 14px rgba(var(--accent-rgb),.7)}
+
+.title-main{font-size:112px;font-weight:900;line-height:1.06;letter-spacing:.02em;color:#fff;
+  text-shadow:0 6px 0 rgba(0,0,0,.78),0 14px 34px rgba(0,0,0,.95)}
+
+.title-accent-wrap{display:inline-flex;align-items:center;
+  padding:8px 24px 12px;border-radius:6px;
+  background:linear-gradient(95deg,var(--accent) 0%,var(--accent-dark) 100%);
+  box-shadow:0 10px 30px rgba(var(--accent-rgb),.38),0 6px 18px rgba(0,0,0,.65)}
+.title-accent{font-size:66px;font-weight:900;line-height:1.12;letter-spacing:.03em;color:#0b0c0e}
+
+/* 底部 HUD 数据胶囊条：与视频内 HUD 风格统一 */
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px;width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:4px;
+  background:rgba(12,16,22,.82);
+  border:1.5px solid rgba(var(--accent-rgb),.45);
+  font-size:25px;font-weight:800;color:#fff;letter-spacing:.04em}
+.chip b{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-weight:900}
+.chip.ghost{border-color:rgba(255,255,255,.26);color:rgba(255,255,255,.9)}
+
+/* 9:16 竖屏微调：保证中心 3:4 裁切安全区（top 12.5% ~ bottom 12.5%）完整保留核心文字 */
+body.ratio-9x16 .frame{inset:11.5% 4.8%}
+body.ratio-9x16 .top-bar{top:13.2%}
+body.ratio-9x16 .hero-copy{bottom:13.8%}
+
+/* 3:4 封面微调：充分利用 1080×1440 纵向空间 */
+body.ratio-3x4 .bg{object-position:50% 18%}
+body.ratio-3x4 .frame{inset:3.4% 4.4%}
+body.ratio-3x4 .top-bar{top:5.2%;left:6.4%;right:6.4%}
+body.ratio-3x4 .hero-copy{left:6.4%;right:6.4%;bottom:5.8%;gap:14px}
+body.ratio-3x4 .title-main{font-size:104px}
+body.ratio-3x4 .title-accent{font-size:60px}
+body.ratio-3x4 .day-pill .dp-num{font-size:66px}
+body.ratio-3x4 .chip{font-size:23px;padding:8px 16px}
+</style>
+</head>
+<body class="ratio-9x16">
+<div class="card">
+  <img class="bg" id="bgImg" src="" alt="">
+  <div class="scrim"></div>
+  <div class="frame">
+    <i class="corner c-tl"></i><i class="corner c-tr"></i>
+    <i class="corner c-bl"></i><i class="corner c-br"></i>
+  </div>
+  <div class="top-bar">
+    <div class="day-pill">
+      <span class="dp-pre">第</span>
+      <span class="dp-num" id="dayNum">653</span>
+      <span class="dp-unit">天</span>
+    </div>
+    <div class="brand-tag">
+      <div class="bt-top" id="brandTop">PUSH / CHEST DAY</div>
+      <div class="bt-sub" id="brandSub">健身打卡实录</div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <div class="kicker" id="kickerTxt">胸+三头训练 · 动作细节全拆解</div>
+    <div class="title-main" id="titleMain">今天练胸</div>
+    <div class="title-accent-wrap"><div class="title-accent" id="titleAccent">6个动作榨干胸肌</div></div>
+    <div class="meta-row" id="metaRow"></div>
+  </div>
+</div>
+<script>
+window.applyCoverData = function(d){
+  if(d.ratio) document.body.className = 'ratio-' + d.ratio;
+  if(d.accent){
+    const m = /^#?([0-9a-f]{6})$/i.exec(d.accent.trim());
+    if(m){
+      const h = m[1];
+      const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+      const toHex = (rr,gg,bb) => '#' + [rr,gg,bb].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+      const root = document.documentElement.style;
+      root.setProperty('--accent', '#' + h);
+      root.setProperty('--accent-rgb', `${r},${g},${b}`);
+      root.setProperty('--accent-light', toHex(r+(255-r)*0.45, g+(255-g)*0.45, b+(255-b)*0.45));
+      root.setProperty('--accent-dark', toHex(r*0.72, g*0.72, b*0.72));
+    }
+  }
+  if(d.bg) document.getElementById('bgImg').src = d.bg;
+  if(d.bgPos) document.getElementById('bgImg').style.objectPosition = d.bgPos;
+  document.getElementById('dayNum').textContent = String(d.day ?? '001');
+  document.getElementById('brandTop').textContent = d.brandTop || 'PUSH / WORKOUT';
+  document.getElementById('brandSub').textContent = d.brandSub || '健身打卡实录';
+  document.getElementById('kickerTxt').textContent = d.kicker || '';
+  document.getElementById('titleMain').textContent = d.titleMain || '';
+  document.getElementById('titleAccent').textContent = d.titleAccent || '';
+  const row = document.getElementById('metaRow');
+  row.innerHTML = (d.chips || []).map(c =>
+    `<div class="chip${c.ghost ? ' ghost' : ''}">${c.b ? `<b>${c.b}</b>` : ''}<span>${c.text}</span></div>`
+  ).join('');
+};
+</script>
+</body>
+</html>
